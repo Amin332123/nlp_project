@@ -1,0 +1,50 @@
+# Configuration centrale du projet EmotionText AI
+# Tous les hyperparamètres et chemins sont définis ici pour la reproductibilité
+
+# Chemins
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # Le dataset Hugging Face sera téléchargé dans data/raw si nécessaire
+  dataset_name: "dair-ai/emotion"
+
+models:
+  dir: "models"
+  best_model: "models/best_model.keras"
+  vocab_file: "models/vocab.json"
+  config_file: "models/config.json"
+  tfidf_model: "models/tfidf_logreg.joblib"
+
+reports:
+  figures_dir: "reports/figures"
+  synthese: "reports/synthese.md"
+
+# Paramètres de nettoyage et preprocessing
+preprocessing:
+  max_vocab_size: 10000
+  max_sequence_length: 50   # sera ajusté après exploration (ex: 95e percentile)
+  oov_token: "<OOV>"
+  padding: "post"
+  truncating: "post"
+
+# Labels
+labels:
+  0: "sadness"
+  1: "joy"
+  2: "love"
+  3: "anger"
+  4: "fear"
+  5: "surprise"
+
+# Hyperparamètres des modèles récurrents
+model:
+  embedding_dim: 64
+  rnn_units: 64
+  dropout: 0.3
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 20
+  patience: 3   # EarlyStopping
+
+# Seed pour la reproductibilité
+seed: 42

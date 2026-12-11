@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../config"
+		},
+		{
+			"path": "../data"
+		},
+		{
+			"path": "../models"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../reports"
+		},
+		{
+			"path": "../src"
+		}
+	]
+}
